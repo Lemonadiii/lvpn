@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LVPN — Эстетика Приватности</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #010204;
+            --accent-neon: #ccff00;
+            --accent-purple: #a855f7;
+            --accent-blue: #0ea5e9;
+            --glass: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* --- КОСМИЧЕСКИЙ ФОН --- */
+        #starfield {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #0a1120 0%, #010204 100%);
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        /* --- ОСНОВНОЙ КОНТЕЙНЕР --- */
+        .container {
+            width: 100%;
+            max-width: 480px;
+            padding: 60px 20px;
+            z-index: 1;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- ШАПКА --- */
+        .header { text-align: center; margin-bottom: 60px; }
+        .logo {
+            font-size: 5rem;
+            font-weight: 800;
+            color: var(--accent-neon);
+            letter-spacing: -5px;
+            filter: drop-shadow(0 0 20px rgba(204, 255, 0, 0.4));
+            margin-bottom: 5px;
+            user-select: none;
+        }
+        .subtitle {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--text-dim);
+            font-weight: 600;
+        }
+
+        /* --- СПИСОК ССЫЛОК --- */
+        .nav-list { display: flex; flex-direction: column; gap: 18px; margin-bottom: 70px; }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            padding: 24px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            text-decoration: none;
+            color: white;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .link-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+
+        .icon-container {
+            width: 54px; height: 54px;
+            border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            margin-right: 20px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .text-group { display: flex; flex-direction: column; }
+        .m-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 3px; }
+        .s-title { font-size: 0.85rem; color: var(--text-dim); }
+
+        /* Иконки */
+        .theme-purple .icon-container svg { stroke: var(--accent-purple); filter: drop-shadow(0 0 10px var(--accent-purple)); }
+        .theme-blue .icon-container svg { stroke: var(--accent-blue); filter: drop-shadow(0 0 10px var(--accent-blue)); }
+
+        /* --- ИНФОРМАЦИЯ --- */
+        .info-stack { display: flex; flex-direction: column; gap: 25px; }
+
+        .info-card {
+            padding: 32px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%);
+            border-radius: 32px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .info-card h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-neon);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .info-card p {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.2);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        svg { width: 28px; height: 28px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+</head>
+<body>
+
+    <div id="starfield"></div>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">LVPN</h1>
+            <p class="subtitle">Elegance & Safety</p>
+        </header>
+
+        <nav class="nav-list">
+            <a href="https://files.sdisk.ru/s/WEgxMFXXZzAWrP5" class="link-item theme-purple" target="_blank">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <div class="text-group">
+                    <span class="m-title">LVPN Classic</span>
+                    <span class="s-title">Оптимальная скорость доступа</span>
+                </div>
+            </a>
+
+            <a href="https://files.sdisk.ru/s/YKOvOUptutFVfKt" class="link-item theme-purple" target="_blank">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4m0 4h.01"/></svg>
+                </div>
+                <div class="text-group">
+                    <span class="m-title">LVPN Ultra</span>
+                    <span class="s-title">Расширенная конфигурация сети</span>
+                </div>
+            </a>
+
+            <a href="https://t.me/lemonadiiiVPN" class="link-item theme-blue" target="_blank">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                </div>
+                <div class="text-group">
+                    <span class="m-title">Наш Telegram</span>
+                    <span class="s-title">Сообщество и поддержка</span>
+                </div>
+            </a>
+        </nav>
+
+        <section class="info-stack">
+            <div class="info-card">
+                <h3>Конфиденциальность</h3>
+                <p>LVPN спроектирован для обеспечения анонимности в сети без лишних сложностей. Мы создали визуальный стиль, который подчеркивает чистоту ваших данных.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Возможности</h3>
+                <p>Наши решения позволяют обходить сетевые ограничения, минимизировать задержку и гарантировать стабильную работу даже при высокой нагрузке.</p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            Designed by Imndiii &copy; 2026
+        </footer>
+    </div>
+
+    <script>
+        // Создание звездного неба
+        const field = document.getElementById('starfield');
+        const starCount = 100;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            
+            const size = Math.random() * 2 + 1 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            star.style.animationDelay = (Math.random() * 5) + 's';
+            
+            field.appendChild(star);
+        }
+    </script>
+</body>
+  </html>
